@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Welcome to Roamies</title>
+<title>Bienvenue dans Roamies</title>
 <link rel="stylesheet" href="onboarding.css">
 </head>
 <body>
@@ -18,45 +18,45 @@
       <ol class="progress" id="progress" aria-label="Setup progress"></ol>
     </header>
 
-    <section class="step" id="step-welcome" data-name="Welcome" aria-labelledby="h-0">
-      <h1 id="h-0">Hi, I'm Roamie.</h1>
-      <p class="lead">I live on your screen, help with your work and keep you on track. Setup takes about a minute.</p>
+    <section class="step" id="step-welcome" data-name="Bienvenue" aria-labelledby="h-0">
+      <h1 id="h-0">Bonjour, je suis Roamie.</h1>
+      <p class="lead">Je suis sur votre écran, je vous aide dans vos tâches et je vous tiens au courant. La configuration prend environ une minute.</p>
       <div class="px keyrow">
         <div class="kline stack">
-          <div><h2 id="look-h">My look</h2><p>Each has its own voice. Change it in Settings.</p></div>
+          <div><h2 id="look-h">Mon apparence</h2><p>Chaque apparence possède sa propre voix. Modifiez-la dans les réglages.</p></div>
           <div class="chords" id="looks" role="radiogroup" aria-labelledby="look-h"></div>
         </div>
         <div class="kline">
-          <div><h2 id="size-h">My size</h2><p>Cursor is a little pointer.</p></div>
+          <div><h2 id="size-h">Ma taille</h2><p>Curseur transforme Roamie en petit pointeur.</p></div>
           <div class="chords" id="sizes" role="radiogroup" aria-labelledby="size-h"></div>
         </div>
       </div>
     </section>
 
-    <section class="step" id="step-perms" data-name="Permissions" aria-labelledby="h-1" hidden>
-      <h1 id="h-1">Let me help</h1>
-      <p class="lead" id="perm-lead">Only used when you ask me something.</p>
+    <section class="step" id="step-perms" data-name="Autorisations" aria-labelledby="h-1" hidden>
+      <h1 id="h-1">Laissez-moi vous aider</h1>
+      <p class="lead" id="perm-lead">Utilisé uniquement lorsque vous me le demandez.</p>
       <ul class="rows" id="perm-rows" aria-live="polite"></ul>
-      <p class="note">When you ask about your screen, screenshots and window text go to the AI you connect. Nothing goes to the developer.</p>
+      <p class="note">Lorsque vous interrogez votre écran, les captures et le texte des fenêtres sont envoyés à l’IA que vous choisissez. Rien n’est envoyé au développeur.</p>
     </section>
 
-    <section class="step" id="step-brain" data-name="Not a chatbot" aria-labelledby="h-brain" hidden>
-      <h1 id="h-brain">I'm not a chatbot</h1>
-      <p class="lead">I see your screen, work in your apps and draw to explain. That takes a sharp AI model.</p>
+    <section class="step" id="step-brain" data-name="Au-delà d’un chatbot" aria-labelledby="h-brain" hidden>
+      <h1 id="h-brain">Je ne suis pas un chatbot</h1>
+      <p class="lead">Je vois votre écran, utilise vos applications et dessine pour expliquer. Cela nécessite un modèle IA performant.</p>
       <ul class="rows">
-        <li class="px row"><div><h2>I see your screen</h2><p>A weak model misreads it and points at the wrong spot.</p></div></li>
-        <li class="px row"><div><h2>I work in your apps</h2><p>Many steps in a row. Small models lose track.</p></div></li>
-        <li class="px row"><div><h2>I draw to explain</h2><p>Small models send broken drawings, so nothing shows.</p></div></li>
+        <li class="px row"><div><h2>Je vois votre écran</h2><p>Un modèle faible peut mal le lire et pointer au mauvais endroit.</p></div></li>
+        <li class="px row"><div><h2>Je travaille dans vos applications</h2><p>Plusieurs étapes à la suite : les petits modèles perdent facilement le fil.</p></div></li>
+        <li class="px row"><div><h2>Je dessine pour expliquer</h2><p>Les petits modèles peuvent produire des dessins incomplets.</p></div></li>
       </ul>
-      <p class="note">Even the cheapest models from the big providers work well. Small and local ones mostly just chat.</p>
+      <p class="note">Les modèles les moins chers des grands fournisseurs sont souvent suffisants. Les petits modèles locaux servent surtout à discuter.</p>
       <ul class="rows">
-        <li class="px row"><div><h2>Lite mode</h2><p>For small or local models. Fewer features.</p></div><button class="px switch" type="button" role="switch" id="lite-switch" aria-label="Lite mode"></button></li>
+        <li class="px row"><div><h2>Mode léger</h2><p>Pour les petits modèles ou les modèles locaux. Fonctionnalités réduites.</p></div><button class="px switch" type="button" role="switch" id="lite-switch" aria-label="Mode léger"></button></li>
       </ul>
     </section>
 
-    <section class="step" id="step-ai" data-name="Connect AI" aria-labelledby="h-2" hidden>
-      <h1 id="h-2">Give me a brain</h1>
-      <p class="lead" id="ai-lead">Sign in with an AI account you have. Using GG Coder? You're already in.</p>
+    <section class="step" id="step-ai" data-name="Connecter une IA" aria-labelledby="h-2" hidden>
+      <h1 id="h-2">Donnez-moi un cerveau</h1>
+      <p class="lead" id="ai-lead">Connectez-vous avec un compte IA que vous possédez. Vous utilisez GG Coder ? Vous êtes déjà connecté.</p>
       <div class="providers two" id="providers"></div>
       <div class="providers keys" id="key-providers" hidden></div>
       <form class="inline" id="code-form" hidden>

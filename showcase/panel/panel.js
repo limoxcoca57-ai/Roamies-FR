@@ -808,7 +808,7 @@
   }
   function modelsForm(x, key) {
     const input = el('input', { type: 'text', id: `key-${key}`, value: (x.models ?? []).join(', '), autocomplete: 'off',
-      placeholder: 'glm-4.5-flash', 'aria-label': `Extra model IDs for ${x.label}`, 'aria-describedby': `hint-${key}` });
+      placeholder: 'lfm3-omni:2b', 'aria-label': `Identifiants supplémentaires pour ${x.label}`, 'aria-describedby': `hint-${key}` });
     const save = () => { send({ type: 'panel_local_models', id: x.id, models: input.value }); closeKey(); };
     input.addEventListener('keydown', e => {
       if (e.key === 'Enter' && !e.isComposing) save();

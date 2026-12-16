@@ -10,6 +10,11 @@ export const OLLAMA = DEFAULT_LOCAL_ENDPOINTS.find((e) => e.id === 'ollama');
 export const OLLAMA_KEY = localAuthStorageKey(OLLAMA.id);
 export const LMSTUDIO = { id: 'lmstudio', label: 'LM Studio', baseUrl: 'http://127.0.0.1:1234/v1', kind: 'lmstudio' };
 export const BUILT_IN = [OLLAMA, LMSTUDIO];
+export const LFM3_OMNI_2B = Object.freeze({
+  name: 'LFM3 Omni 2B',
+  ollamaId: 'lfm3-omni:2b',
+  huggingFaceId: 'LiquidAI/LFM3-Omni-2B-GGUF',
+});
 export const MAX_SERVERS = 8;
 // Requests are fitted to half the window, and the system prompt and tools alone are about 12.6k tokens.
 export const MIN_CONTEXT = 32_768;
@@ -151,11 +156,11 @@ export async function syncLocal(auth, servers, { windows, probe } = {}) {
 
 /** What to say when a server is connected but none of its models can be used. `short`: one line, for its row. */
 export function noModelsNote(server, all, short = false) {
-  if (short) return server.id === 'ollama' ? 'None can see images. Try: ollama pull qwen3-vl:8b'
-    : server.id === 'lmstudio' ? 'None can see images. Get Qwen3-VL 8B in LM Studio.'
+  if (short) return server.id === 'ollama' ? 'Try: ollama pull lfm3-omni:2b'
+    : server.id === 'lmstudio' ? 'Get LFM3 Omni 2B in LM Studio.'
     : all ? 'None marked as seeing images. Re-add to change.' : 'No models served.';
-  if (server.id === 'ollama') return "None of Ollama's models can see images. Get one with: ollama pull qwen3-vl:8b";
-  if (server.id === 'lmstudio') return all ? 'None of the models in LM Studio can see images. Download a vision model in LM Studio (Qwen3-VL 8B is a good start).' : 'LM Studio has no models yet. Download a vision model in LM Studio (Qwen3-VL 8B is a good start).';
+  if (server.id === 'ollama') return "None of Ollama's models can see images. Try: ollama pull lfm3-omni:2b or ollama pull qwen3-vl:8b";
+  if (server.id === 'lmstudio') return all ? 'None of the models in LM Studio can see images. Download LFM3 Omni 2B or Qwen3-VL 8B.' : 'LM Studio has no models yet. Download LFM3 Omni 2B or Qwen3-VL 8B.';
   return all ? `${server.label} didn't say its models can see images. If they can, remove it and add it again with "Its models can see images" on.` : `${server.label} isn't serving any models.`;
 }
 
