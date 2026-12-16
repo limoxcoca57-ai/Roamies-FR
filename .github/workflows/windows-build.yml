@@ -31,13 +31,23 @@ jobs:
         with:
           targets: x86_64-pc-windows-msvc
 
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            showcase/tauri/src-tauri -> target
+            showcase/tauri/src-tauri/voice-win -> target
+            showcase/tauri/src-tauri/hands-win -> target
+
       - name: Install the Tauri CLI
         run: cargo install tauri-cli --version "^2" --locked
+
+      - name: Disable updater bundle signing
+        run: printf '{"bundle":{"createUpdaterArtifacts":false}}\n' > src-tauri/tauri.unsigned.conf.json
 
       - name: Build Windows installer
         env:
           TAURI_BUNDLES: nsis
-        run: ./build.sh release --target x86_64-pc-windows-msvc
+        run: ./build.sh release --target x86_64-pc-windows-msvc --config tauri.unsigned.conf.json
 
       - name: Verify installer
         shell: pwsh
