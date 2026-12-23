@@ -56,7 +56,7 @@ jobs:
           if (-not $setup) { throw 'No Windows installer was built' }
           Write-Host "Built $($setup.FullName)"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: Roamies-FR-Windows-x64
           path: showcase/tauri/src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*-setup.exe
